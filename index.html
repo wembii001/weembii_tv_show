@@ -1,132 +1,61 @@
-<!DOCTYPE html>
-<html lang="rw">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Wembii TV Show — amakuru, imyidagaduro, umuziki n'ibyamamare mu Kinyarwanda, English na Kiswahili.">
-  <title>Wembii TV Show</title>
-  <style>
-    :root { --navy:#08152f; --blue:#123d70; --gold:#f4c542; --ink:#172033; --muted:#64748b; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:Arial,Helvetica,sans-serif; color:var(--ink); background:#f4f6fa; line-height:1.6; }
-    header { background:linear-gradient(135deg,var(--navy),var(--blue)); color:white; padding:18px 6%; }
-    .top { display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
-    .brand { display:flex; align-items:center; gap:12px; font-weight:800; font-size:1.3rem; letter-spacing:.3px; }
-    .logo { width:48px; height:48px; border:2px solid var(--gold); border-radius:12px; display:grid; place-items:center; color:var(--gold); font-size:23px; }
-    select { padding:10px 12px; border-radius:8px; border:1px solid #d7deea; font-size:1rem; }
-    nav { display:flex; gap:18px; flex-wrap:wrap; margin-top:20px; }
-    nav a { color:white; text-decoration:none; font-weight:700; font-size:.95rem; }
-    nav a:hover { color:var(--gold); }
-    .hero { padding:72px 6%; color:white; background:linear-gradient(90deg,rgba(8,21,47,.95),rgba(8,21,47,.58)), radial-gradient(circle at 80% 20%,#27619a,#08152f); }
-    .hero h1 { font-size:clamp(2rem,5vw,3.5rem); line-height:1.1; max-width:780px; margin:0 0 16px; }
-    .hero p { max-width:680px; font-size:1.12rem; color:#e6edf8; }
-    .button { display:inline-block; margin-top:12px; background:var(--gold); color:var(--navy); padding:12px 20px; border-radius:7px; text-decoration:none; font-weight:800; }
-    main { max-width:1120px; margin:0 auto; padding:36px 20px 60px; }
-    .section-title { display:flex; justify-content:space-between; align-items:end; gap:12px; flex-wrap:wrap; margin-bottom:18px; }
-    h2 { color:var(--navy); margin:0; font-size:1.7rem; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:18px; }
-    .card { background:white; border-radius:12px; overflow:hidden; box-shadow:0 5px 18px rgba(12,31,65,.07); }
-    .thumb { min-height:135px; display:grid; place-items:center; background:linear-gradient(135deg,#10264c,#1d5689); color:var(--gold); font-size:2.4rem; }
-    .card-content { padding:18px; }
-    .tag { color:#9a6b00; text-transform:uppercase; font-size:.72rem; font-weight:800; letter-spacing:1px; }
-    .card h3 { margin:7px 0; color:var(--navy); }
-    .card p { color:var(--muted); margin:0; }
-    .about, .contact { margin-top:42px; background:white; border-radius:12px; padding:24px; box-shadow:0 5px 18px rgba(12,31,65,.06); }
-    footer { background:var(--navy); color:#dce5f3; padding:25px 6%; text-align:center; }
-    footer strong { color:var(--gold); }
-    @media(max-width:560px) { .hero {padding:52px 6%;} nav {gap:12px;} }
-  </style>
-</head>
-<body>
-<header>
-  <div class="top">
-    <div class="brand"><div class="logo">▶</div><span>WEMBII TV SHOW</span></div>
-    <label for="language" class="sr-only" style="color:white">Language</label>
-    <select id="language" aria-label="Choose language">
-      <option value="rw">Kinyarwanda</option>
-      <option value="en">English</option>
-      <option value="sw">Kiswahili</option>
-    </select>
-  </div>
-  <nav>
-    <a href="#home" data-i18n="navHome">Ahabanza</a>
-    <a href="#news" data-i18n="navNews">Amakuru</a>
-    <a href="#entertainment" data-i18n="navEntertainment">Imyidagaduro</a>
-    <a href="#about" data-i18n="navAbout">Abo turi bo</a>
-    <a href="#contact" data-i18n="navContact">Twandikire</a>
-  </nav>
-</header>
-
-<section class="hero" id="home">
-  <h1 data-i18n="heroTitle">Amakuru n'imyidagaduro, ahantu hamwe.</h1>
-  <p data-i18n="heroText">Kurikira amakuru agezweho, ibyamamare, umuziki, ibiganiro n'inkuru zigezweho mu Rwanda no ku isi.</p>
-  <a class="button" href="#news" data-i18n="heroButton">Soma amakuru</a>
-</section>
-
-<main>
-  <section id="news">
-    <div class="section-title"><h2 data-i18n="latest">Amakuru agezweho</h2></div>
-    <div class="grid">
-      <article class="card"><div class="thumb">📰</div><div class="card-content"><span class="tag" data-i18n="newsTag">Amakuru</span><h3 data-i18n="card1Title">Inkuru nshya iri hafi kuza</h3><p data-i18n="card1Text">Aha ni ho uzashyira inkuru yawe ya mbere n'amakuru mashya.</p></div></article>
-      <article class="card" id="entertainment"><div class="thumb">🎬</div><div class="card-content"><span class="tag" data-i18n="entTag">Imyidagaduro</span><h3 data-i18n="card2Title">Ibyamamare n'imyidagaduro</h3><p data-i18n="card2Text">Sangiza abasomyi ibiganiro, inkuru z'ibyamamare n'ibikorwa bishya.</p></div></article>
-      <article class="card"><div class="thumb">🎵</div><div class="card-content"><span class="tag" data-i18n="musicTag">Umuziki</span><h3 data-i18n="card3Title">Umuziki na video</h3><p data-i18n="card3Text">Shyiraho amakuru y'indirimbo, amashusho n'abahanzi.</p></div></article>
-    </div>
-  </section>
-
-  <section class="about" id="about">
-    <h2 data-i18n="aboutTitle">Abo turi bo</h2>
-    <p data-i18n="aboutText">Wembii TV Show ni urubuga rugamije kugeza ku bakurikira amakuru, imyidagaduro, umuziki, ibiganiro n'inkuru zigezweho. Dutangaza mu Kinyarwanda, English na Kiswahili.</p>
-  </section>
-
-  <section class="contact" id="contact">
-    <h2 data-i18n="contactTitle">Twandikire</h2>
-    <p data-i18n="contactText">Ushobora kutwandikira ukoresheje imbuga nkoranyambaga zacu. Tuzongeraho email na links za social media igihe uzaba uzifite.</p>
-  </section>
-</main>
-
-<footer><strong>WEMBII TV SHOW</strong><br><span data-i18n="footer">Amakuru • Imyidagaduro • Umuziki • Ibyamamare</span><br>© <span id="year"></span> Wembii TV Show</footer>
-
-<script>
-const translations = {
- rw: {
-  navHome:"Ahabanza",navNews:"Amakuru",navEntertainment:"Imyidagaduro",navAbout:"Abo turi bo",navContact:"Twandikire",
-  heroTitle:"Amakuru n'imyidagaduro, ahantu hamwe.",heroText:"Kurikira amakuru agezweho, ibyamamare, umuziki, ibiganiro n'inkuru zigezweho mu Rwanda no ku isi.",heroButton:"Soma amakuru",
-  latest:"Amakuru agezweho",newsTag:"Amakuru",card1Title:"Inkuru nshya iri hafi kuza",card1Text:"Aha ni ho uzashyira inkuru yawe ya mbere n'amakuru mashya.",
-  entTag:"Imyidagaduro",card2Title:"Ibyamamare n'imyidagaduro",card2Text:"Sangiza abasomyi ibiganiro, inkuru z'ibyamamare n'ibikorwa bishya.",
-  musicTag:"Umuziki",card3Title:"Umuziki na video",card3Text:"Shyiraho amakuru y'indirimbo, amashusho n'abahanzi.",
-  aboutTitle:"Abo turi bo",aboutText:"Wembii TV Show ni urubuga rugamije kugeza ku bakurikira amakuru, imyidagaduro, umuziki, ibiganiro n'inkuru zigezweho. Dutangaza mu Kinyarwanda, English na Kiswahili.",
-  contactTitle:"Twandikire",contactText:"Ushobora kutwandikira ukoresheje imbuga nkoranyambaga zacu. Tuzongeraho email na links za social media igihe uzaba uzifite.",footer:"Amakuru • Imyidagaduro • Umuziki • Ibyamamare"
- },
- en: {
-  navHome:"Home",navNews:"News",navEntertainment:"Entertainment",navAbout:"About",navContact:"Contact",
-  heroTitle:"News and entertainment, all in one place.",heroText:"Follow the latest news, celebrities, music, interviews and trending stories from Rwanda and around the world.",heroButton:"Read the news",
-  latest:"Latest stories",newsTag:"News",card1Title:"Your first story is coming soon",card1Text:"Add your first article and latest updates here.",
-  entTag:"Entertainment",card2Title:"Celebrities and entertainment",card2Text:"Share interviews, celebrity stories and new entertainment updates.",
-  musicTag:"Music",card3Title:"Music and video",card3Text:"Publish updates about songs, videos and artists.",
-  aboutTitle:"About us",aboutText:"Wembii TV Show brings you news, entertainment, music, interviews and trending stories. We publish in Kinyarwanda, English and Kiswahili.",
-  contactTitle:"Contact us",contactText:"You can reach us through our social media pages. We will add our email and social links when they are ready.",footer:"News • Entertainment • Music • Celebrities"
- },
- sw: {
-  navHome:"Mwanzo",navNews:"Habari",navEntertainment:"Burudani",navAbout:"Kuhusu sisi",navContact:"Wasiliana nasi",
-  heroTitle:"Habari na burudani, sehemu moja.",heroText:"Fuatilia habari za hivi karibuni, watu maarufu, muziki, mahojiano na yanayovuma kutoka Rwanda na duniani.",heroButton:"Soma habari",
-  latest:"Habari za hivi karibuni",newsTag:"Habari",card1Title:"Habari yako ya kwanza inakuja hivi karibuni",card1Text:"Weka makala yako ya kwanza na taarifa mpya hapa.",
-  entTag:"Burudani",card2Title:"Watu maarufu na burudani",card2Text:"Shiriki mahojiano, habari za watu maarufu na burudani mpya.",
-  musicTag:"Muziki",card3Title:"Muziki na video",card3Text:"Chapisha taarifa kuhusu nyimbo, video na wasanii.",
-  aboutTitle:"Kuhusu sisi",aboutText:"Wembii TV Show inakuletea habari, burudani, muziki, mahojiano na yanayovuma. Tunachapisha kwa Kinyarwanda, Kiingereza na Kiswahili.",
-  contactTitle:"Wasiliana nasi",contactText:"Unaweza kuwasiliana nasi kupitia mitandao yetu ya kijamii. Tutaongeza barua pepe na viungo vya mitandao ya kijamii vitakapokuwa tayari.",footer:"Habari • Burudani • Muziki • Watu maarufu"
- }
-};
-const selector = document.getElementById("language");
-function setLanguage(lang) {
- document.documentElement.lang = lang;
- document.querySelectorAll("[data-i18n]").forEach(el => {
-   const key = el.getAttribute("data-i18n");
-   if (translations[lang][key]) el.textContent = translations[lang][key];
- });
-}
-selector.addEventListener("change", e => setLanguage(e.target.value));
-document.getElementById("year").textContent = new Date().getFullYear();
-setLanguage("rw");
-</script>
-</body>
-</html>
+PK\00\00\00\08\00\89\75\94\5D\A5\11\D3\8C\F7\0F\00\00\B6\33\00\00\0A\00\00\00\69\6E\64\65\78\2E\68\74\6D\6C\CD\5B\DB\6E\1B\C9\11\7D\E7\57\74\46\58\58\0C\48\8A\17\51\92\87\14\11\D9\96\63\C1\97\5D\C8\F2\0A\DE\C5\3E\F4\70\9A\9C\36\E7\96\B9\88\A2\18
+\02\FB\92\3F\08\82\24\8F\79\4B\3E\20\6F\79\C9\A7\EC\97\A4\AA\2F\73\E3\50\92\BD\D9\20\06\2C\71\A6\BB\AB\AB\4E\55\9F\AA\1A\8E\C6\BF\7A\F1\F5\F3\AB\8F\DF\9C\13\27\F1\DC\49\63\8C\BF\88\4B\FD\F9\A9\11\2D\8D\C9\D8\61\D4\86\DB\1E\4B\28\99\3A\34\8A
+\59\72\6A\7C\B8\7A\D9\3E\81\41\71\D7\A7\1E\3B\35\6E\38\5B\86\41\94\18\64\1A\F8\09\F3\61\D6\92\DB\89\73\6A\B3\1B\3E\65\6D\71\D1\22\DC\E7\09\A7\6E\3B\9E\52\97\9D\F6\0C\2D\5A\0A\B1\59\3C\8D\78\98\F0\C0\2F\C8\B9\66\9E\C5\39\B9\FA\96\BC\77\82\25
+\F9\E9\C7\3F\12\9F\2D\E3\16\81\51\16\25\94\FB\1E\7C\6A\11\2F\8D\F9\94\50\DF\26\31\6A\12\C3\66\24\71\22\C6\84\3D\29\9D\B3\B8\83\1B\26\3C\71\D9\A4\22\F5\F7\E4\1D\C8\1C\1F\C8\C1\C6\38\4E\56\F8\DB\8C\82\20\59\B7\DB\3E\BD\59\99\7B\BD\6E\CF\1E\0C
+\47\ED\76\C4\6C\73\6F\7A\D2\EF\0E\FA\70\35\0F\5C\B8\64\C7\D6\C9\C0\86\4B\EE\2F\60\EA\31\0C\0E\E0\CA\4B\13\9C\7C\74\72\3C\38\39\82\6B\97\FB\0C\26\1F\B1\A7\6C\06\97\D6\DC\DC\9B\0D\66\C3\D9\C9\A6\F1\EB\B5\15\DC\B6\63\7E\C7\FD\B9\69\05\91\CD\A2
+\36\DC\D9\58\81\BD\5A\7B\34\9A\73\DF\EC\8E\2C\3A\5D\CC\A3\20\F5\6D\F3\86\46\FB\28\A2\39\9A\06\6E\10\A9\6B\D8\BF\39\9A\01\7A\ED\19\F5\B8\BB\32\CF\22\80\BC\15\53\3F\6E\C7\2C\E2\B3\11\EA\D0\76\18\9F\3B\89\D9\EB\0C\87\1B\BA\96\02\B8\EF\C0\84\64
+\94\B0\DB\A4\6D\B3\69\10\51\74\86\E9\07\3E\DB\74\96\11\0D\D7\C2\91\A6\C7\FD\FD\5E\EF\A4\1B\DE\B6\9E\1E\7E\D5\1C\29\ED\68\9A\04\9B\46\27\09\42\DC\62\BD\A5\2A\C2\A8\95\DD\B3\A7\EC\70\D6\93\9A\82\D1\CC\EC\0D\C2\DB\51\48\6D\1B\ED\3F\0E\6F\49\77
+\A3\45\11\B9\B9\CD\E3\D0\A5\2B\73\E6\B2\DB\D1\A7\34\4E\F8\6C\D5\56\81\62\C6\21\85\40\B3\58\B2\64\CC\DF\34\30\72\59\54\D4\61\E9\F0\04\CC\B0\22\88\91\28\58\7E\86\B4\11\75\F9\DC\6F\C3\72\2F\36\A7\22\EE\32\45\7B\27\A8\E9\68\4E\43\B3\37\0C\6F\95
+\FC\B2\F0\9A\E5\62\7E\1F\E7\03\76\0B\05\EB\21\C8\1A\29\C7\88\CF\F7\22\28\EF\60\F4\35\47\7A\BB\79\C4\ED\11\7C\02\DD\4B\DB\E5\28\F7\41\49\79\B9\94\1B\59\20\60\94\85\5B\92\04\9E\79\08\26\C5\81\CB\6D\22\F7\80\78\6F\EA\29\11\B5\79\1A\A3\7F\94\A9
+\78\76\D7\45\81\4F\BB\DD\E2\7E\30\B3\A4\B0\30\A1\B0\16\8E\2B\F5\D7\C5\19\B8\1D\B8\9E\CE\45\14\15\02\A4\57\11\25\0E\57\73\E4\B2\04\6C\6C\A3\CB\84\47\40\B5\46\CC\5C\36\4D\D6\99\97\BA\88\A6\B0\00\C7\4B\D6\E1\2E\55\F3\86\65\F0\55\E8\80\EA\DB\41
+\2D\C0\91\5A\E5\D3\EA\02\16\7F\B4\F1\B6\89\3F\E4\34\9A\6B\08\D1\4F\7A\99\73\A4\C1\FD\3A\5F\89\D3\99\00\7C\F1\2C\88\3C\33\0D\43\16\4D\69\AC\36\A6\A6\13\DC\94\03\7F\8F\9E\00\1F\01\C3\00\E8\8C\2E\60\B7\AD\63\51\09\80\5A\88\36\D9\F2\3A\EB\EE\89
+\F1\51\D1\0B\A4\5B\39\F2\05\B1\71\12\05\FE\BC\85\AE\7F\18\E7\4C\2A\60\46\4E\CA\B8\F5\3E\0B\B7\86\07\49\24\73\04\1E\10\D2\25\C3\2E\AA\E6\52\8B\B9\65\43\85\55\18\4E\35\16\6B\96\86\F5\C2\95\5B\71\5F\54\F2\A4\A2\24\9E\9B\DD\BE\15\9A\98\74\06\DB
+\AC\35\49\19\86\66\8B\41\1D\59\08\C4\50\67\B3\07\BE\07\6A\0F\DA\C8\0F\EB\12\59\E0\8F\36\D8\00\77\12\06\F4\E7\A6\9E\1F\43\5A\38\9A\45\A4\37\53\4E\3C\42\2C\66\8C\26\69\C4\D6\40\FE\3A\7B\0C\8E\F3\73\55\60\86\D1\CE\C8\60\BE\5D\F2\61\41\67\8C\31
+\1A\81\86\20\06\8C\DB\EF\0D\86\36\9B\B7\F6\7A\D3\C1\70\68\B7\54\F6\6D\8E\C2\20\E6\22\2B\45\0C\54\E6\37\6C\84\F1\3E\73\83\A5\E9\70\DB\06\EE\D7\9A\9A\16\03\14\59\0E\D7\F5\F9\DB\67\17\17\22\E9\BF\FA\FA\DA\C8\45\51\0B\A2\1D\C8\64\04\F9\46\32\A4
+\CB\66\89\FC\A4\D2\D5\4C\FC\EB\17\A3\77\EA\52\2F\DC\1F\60\16\1C\DE\2C\5B\47\F0\A1\59\F5\68\A6\8C\CE\2C\EB\6D\FD\8B\91\37\92\99\A0\D7\ED\7E\75\1F\38\22\44\42\1A\61\E5\B3\D7\ED\76\AD\66\B6\11\71\7A\EB\AA\8E\28\B9\35\E8\A0\96\87\42\CB\72\09\D0
+\EB\EB\C8\C5\E3\8A\79\17\AB\B2\75\85\88\74\DE\1E\DA\16\A3\10\50\31\B7\D9\7D\B1\04\39\16\02\69\2B\8C\70\19\A1\51\C2\A7\2E\DB\C9\43\85\58\AA\78\77\F4\88\E8\3D\EC\7E\85\9B\6E\3A\22\13\3A\70\F8\CB\84\B8\2B\D4\C0\B0\3E\9B\B6\F6\28\B5\9E\4E\D9\C3
+\59\55\21\32\EC\1F\1D\1E\DB\85\C0\18\1C\D6\F0\8F\B2\BC\A4\53\E1\28\F5\8E\BB\1A\9D\69\10\AE\F2\BC\70\98\81\E6\0C\8A\2E\39\C2\28\2D\B9\B1\3F\D4\6E\7C\2A\BC\D8\E8\E8\98\7B\04\66\FD\82\A3\44\20\4A\51\6D\3C\11\03\A1\C3\94\46\76\FC\18\51\11\0B\21
+\14\F7\FB\2D\90\D7\2C\78\1E\05\EC\F2\F8\A3\B2\72\4D\38\48\A9\65\54\35\20\92\C2\71\5C\94\D0\19\A2\43\7D\BB\82\E8\C9\83\88\CA\55\E1\BA\52\B4\D6\D4\24\6A\D9\50\2E\83\32\FE\67\1B\9E\A9\7F\9C\3B\47\A7\6B\59\8D\05\B7\15\83\D0\8D\BB\32\4A\25\E3\F7
+\EB\4A\3E\B5\A5\9E\F3\34\DB\58\66\38\01\6F\18\84\A9\4B\A3\1D\39\B2\92\F9\1F\55\65\F8\A9\57\30\A2\5F\AD\81\30\4D\6E\57\8B\4A\0D\F0\4D\D6\29\15\80\A8\3F\8F\D4\0A\D2\64\5D\88\F3\FE\83\35\77\B9\F2\E8\1F\D6\65\3F\25\18\54\D1\8C\39\40\C6\04\E8\6E
+\65\1F\6C\1E\63\E7\B4\99\41\6F\59\29\D4\BA\56\EF\B0\7F\A4\79\65\6A\D9\87\6C\90\EF\26\3B\0D\E1\50\91\53\B7\8B\7B\51\4F\49\B9\C4\5A\6F\B5\09\90\23\C4\18\00\BD\88\EF\EF\7F\8A\25\9C\28\54\4A\C5\6B\31\5D\6C\1A\BF\F1\98\CD\E9\7E\6E\DF\49\17\93\CC
+\3A\2F\39\5A\19\13\ED\28\37\90\AC\45\3E\D9\39\2E\C9\69\3B\C1\88\9E\B3\9C\54\1E\D8\63\37\05\A3\DA\9B\1A\7B\86\87\D2\9E\AC\75\2C\96\34\02\99\38\81\CD\25\48\36\8F\A0\F3\C0\04\2F\77\7E\C8\B0\47\29\3F\38\51\19\ED\7E\03\06\DD\9C\A8\EF\D9\B0\AE\92
+\EB\8B\A5\BA\75\2F\D7\D2\80\C9\F8\40\3E\12\19\1F\88\47\42\63\64\D4\49\63\6C\F3\1B\02\25\46\1C\9F\1A\6A\A9\31\29\DE\C4\60\81\3B\D8\E2\11\9B\26\B4\9D\14\26\9E\79\74\91\46\29\A1\73\76\B7\04\73\C8\4F\3F\FE\8D\5C\2E\01\63\4A\FC\27\17\31\87\4D\61
+\A1\5A\CE\ED\53\03\44\E0\06\EA\F6\01\6C\A4\7E\36\C6\B2\DF\DF\DA\9C\68\9F\C1\32\AA\07\C4\3D\83\38\11\9B\9D\1A\7B\65\8D\B1\1D\37\26\D7\4A\B8\FE\51\5A\89\5D\2B\4C\91\C5\A4\50\6E\A2\4A\CA\B2\66\45\70\64\33\6B\4C\DE\9D\5F\BF\17\76\9E\BF\BB\3A\BF
+\BC\3A\BB\78\F7\16\3E\89\3B\6F\2E\5E\9E\BF\BF\FA\F8\E6\BC\68\D8\F8\80\E2\E3\28\D1\CD\0A\08\F4\C3\2C\03\22\86\D3\B6\68\0B\4E\8D\E7\4E\10\C4\F9\93\2E\30\29\10\CF\D1\80\59\DD\94\C9\87\79\17\D0\63\AD\68\24\F0\1D\1F\C8\F1\EA\3C\E6\1B\93\73\1F\74
+\8D\9D\5D\53\62\10\F5\9A\C7\4B\EA\70\97\E7\93\0E\A4\8E\99\DA\CA\1F\8D\31\36\A5\0A\05\F8\58\1B\1E\54\BB\C2\09\00\D9\2C\50\C4\D5\E4\CC\A1\16\F5\EF\28\22\91\CF\C4\A0\8E\93\7C\2E\3E\12\CC\22\AA\3C\B5\F4\9C\30\5F\51\BE\3D\B9\F0\56\DC\A6\73\6A\A7
+\51\50\5E\2F\1E\2C\E6\EB\E4\E5\E4\83\97\DE\F1\05\2F\4F\95\4F\1E\F3\B9\EA\7A\F2\9E\C3\87\8A\58\91\24\F2\A9\F2\72\72\66\05\04\CE\26\27\56\65\3A\12\28\9D\16\16\E8\1B\93\2B\F4\28\A8\12\31\B1\42\E1\0F\58\97\CF\A7\EE\B2\EB\0F\A8\E8\BC\33\D9\F9\DC
+\B3\B7\67\AF\3F\5C\7E\20\1F\2F\5E\7D\B8\BA\B8\BC\3E\43\22\C0\B9\95\43\AD\57\5C\41\76\12\3E\23\0E\BD\A3\9F\56\F8\7B\4E\23\F1\9F\A4\50\1C\2D\19\59\3E\81\FC\83\07\7F\05\1F\E6\CC\BF\E3\9D\DA\23\8D\6D\79\49\4F\71\00\64\54\14\6D\10\67\C0\28\F2\CB
+\FB\24\88\38\03\E0\2F\E4\46\77\7A\23\2D\3A\96\14\AD\25\64\89\0A\83\51\12\B1\1E\52\5C\59\DE\B1\D2\D3\69\86\CB\0F\7B\AE\8D\9A\6A\67\BA\AC\72\5D\A4\CD\4E\AF\3A\F9\0A\9F\42\43\D4\38\2B\1E\21\80\7E\B0\0D\1D\85\2B\40\D7\B3\18\FA\DD\E9\95\49\0C\DA
+\37\A3\FA\8C\1B\39\46\3E\E5\2E\D1\8B\34\B7\1C\2B\98\65\72\28\4A\A2\0B\A9\C7\98\FC\F4\A7\7F\6E\73\9D\6E\61\EE\43\E5\DE\C3\A7\60\19\E4\C7\08\24\F6\32\00\FD\D8\01\C3\01\C6\C2\22\C2\75\B0\F9\20\C0\19\3C\88\C6\2E\10\1E\36\F9\2F\FF\F8\32\93\AB\BC
+\51\6B\65\3F\CF\8A\AB\27\C0\7B\60\CF\1D\87\64\98\CA\55\84\FE\57\CC\D4\D7\EA\14\6C\9F\07\1D\D7\2A\E3\08\AA\DD\4E\86\95\73\A7\E7\69\03\3C\8A\8E\DA\06\4B\94\27\46\8E\75\F1\BE\B1\1B\78\CC\9C\F5\C2\B0\16\B9\0F\79\99\F2\8C\C9\A5\4A\7D\5B\C8\A3\90
+\9E\70\4D\E5\8C\65\C7\0B\90\0E\B3\E9\F8\3D\15\98\89\A4\4B\09\F7\A7\14\0C\66\E2\5C\8B\65\E8\9C\0E\79\CF\3D\2B\BD\A3\84\A2\14\88\52\0F\88\9D\6A\D7\32\8F\7D\5A\32\60\BD\F0\E7\06\6A\09\3C\E1\AE\CA\D1\DA\1D\C8\7F\FE\C3\97\C1\F9\79\67\17\25\F6\6B
+\B0\2D\1D\DF\3A\84\FB\0F\41\FC\8B\A0\A7\4E\E9\E7\1D\FF\C7\A0\F6\E0\F1\47\21\83\3A\A0\52\BD\E4\FF\05\23\5D\D5\EC\06\E9\AF\FF\FA\32\90\AA\F5\52\2D\48\87\B5\27\35\56\4B\FE\A7\20\95\EB\15\8A\0C\5E\6E\17\82\5B\A3\A4\BF\7A\4C\91\17\26\7C\91\FA\D0
+\FC\6C\91\79\36\B1\04\96\9F\7A\C6\A4\DB\D3\C0\84\45\B9\79\82\D4\BC\45\32\E1\61\4D\4B\72\DF\0E\FD\DA\1D\FA\C5\1D\16\D4\E2\50\A6\7E\F1\16\83\DA\2D\06\C5\2D\E6\70\3F\49\6B\B6\50\78\DF\07\F4\2C\70\5D\6C\FA\5E\A4\20\4D\15\C7\E5\D0\88\83\29\A7\2E
+\F2\97\95\CE\A1\E1\5C\04\D0\DB\AD\80\A7\81\93\A0\04\BF\83\1A\97\45\14\BA\D2\3C\46\B4\F7\A5\9F\77\A7\4F\55\DA\E3\59\51\65\FD\D8\E9\97\2B\7D\55\E2\5D\58\2B\70\D4\82\AD\18\A9\C6\9B\D3\2F\6A\2B\17\89\E2\BA\52\D6\F9\9C\00\5E\C2\86\68\F9\44\A7\18
+\BF\C4\AF\1D\F2\22\4D\A0\37\84\F2\81\C8\C8\6F\11\6E\F1\39\F5\79\14\B4\88\AE\2E\7C\7D\8C\88\97\92\D7\79\B7\D8\22\AA\27\C4\19\59\EF\A7\30\D1\28\8C\0F\B0\5E\07\30\D4\F3\27\B4\3E\EB\51\6A\5A\0E\6B\52\FE\3A\66\7C\60\95\6B\EC\FC\51\D5\2F\DE\22\FE
+\B2\BD\58\A9\51\92\66\E5\55\12\56\E5\C5\14\2A\6E\A8\2C\21\3E\97\B9\D0\8A\26\FF\FE\3B\C9\9F\88\AC\98\38\5F\72\74\2B\86\64\BC\CA\2D\31\4C\C5\EB\35\93\06\A8\1B\27\E4\C5\E9\BA\11\2D\CD\B5\7A\1E\63\1A\0F\3E\8F\31\5A\88\37\4C\54\78\1B\2D\C4\34\5B
+\68\B4\4A\A5\81\69\14\ED\32\5A\22\03\9A\86\B2\CD\68\49\B2\37\0D\69\A0\D1\12\A8\83\B0\1C\75\A3\A5\80\35\8D\1C\58\A3\A5\7B\4D\98\5B\ED\4E\F3\41\3C\2B\42\D3\CF\6B\44\8D\56\DE\3E\82\01\95\F6\D1\68\E9\76\2E\1B\5B\6D\8D\89\A3\0D\66\3D\B6\7B\03\24
+\B0\BF\C9\24\3E\D4\DF\C8\F9\FD\DC\5F\0F\75\0A\46\4B\1E\85\7C\85\2C\CD\8D\96\3C\DE\A6\21\9D\0C\70\63\21\2C\5C\54\5B\08\1B\2D\CC\A7\20\E6\E7\97\BE\72\AF\7E\CD\5E\25\BB\E5\B4\41\DD\B4\54\C7\91\A8\09\6A\95\8E\55\64\89\2A\E0\21\B5\8D\96\4A\57\B9
+\DB\55\E6\11\23\B9\7F\AA\E9\55\0C\F7\8B\C3\E5\DC\28\C6\07\C5\F1\72\62\83\C0\11\C9\CA\34\F2\64\05\3E\16\E9\09\CF\D0\63\D2\93\3A\3D\2A\F4\76\66\15\3D\4D\9C\8D\FF\9B\3C\82\00\20\43\E5\F1\F9\48\52\34\36\AD\06\F3\0B\0C\F6\46\C4\39\49\43\7C\50\1C
+\17\F9\0B\DF\0B\4C\1C\C0\23\88\5C\5B\F3\D8\2B\CC\1E\8A\C3\F0\C9\C8\16\81\9D\97\5A\1D\CD\60\6F\45\29\9F\F3\97\2C\5A\0B\FC\05\C9\23\67\AE\E7\2A\37\14\68\EB\D9\E5\F9\D9\EB\8B\77\BF\25\D8\D3\56\29\EB\63\90\46\C4\0B\C0\0C\EE\A1\64\EA\27\04\1F\A6
+\8A\F7\E0\96\DC\75\09\0D\43\60\7D\B8\19\B1\0A\5F\5D\05\21\89\D5\B3\AF\02\55\BD\54\9F\C4\D8\AA\4A\54\DF\A4\89\80\26\DB\24\98\91\15\2A\E1\C2\0D\B9\44\EC\95\F1\94\D0\50\52\4A\F9\25\4C\35\79\1E\00\F6\F9\8A\BE\42\4C\F8\00\2B\E7\82\87\E6\81\9A\A8
+\19\4A\79\50\E4\EA\5D\F4\24\F6\9F\F1\48\CD\CB\14\D7\F4\74\1D\F1\84\11\88\41\07\E0\23\71\EA\79\54\99\D0\21\97\4C\74\2A\60\30\8F\49\A1\69\01\64\13\87\DC\E0\FB\91\1C\80\E2\3E\7E\5B\2A\DE\7E\CC\A9\AA\14\0D\85\5D\15\45\49\23\CB\B7\0F\75\78\54\94
+\EC\DF\AB\65\81\8A\DE\62\20\40\7C\D8\9A\84\F0\46\3B\CA\3D\13\F8\19\01\55\87\92\65\A0\B9\67\6B\08\5F\8C\CD\89\E7\A5\F8\4D\D2\38\E7\9D\AF\01\63\F9\99\88\AF\C3\88\A8\C4\64\00\5A\A0\B7\6D\03\4C\4A\DB\22\F7\88\F0\FF\0C\DA\01\37\50\E9\46\0C\8F\72
+\38\E1\57\57\E8\07\32\C5\6F\FD\E5\1B\62\22\B8\F1\4D\62\98\88\6F\1D\C7\F5\6F\FE\D6\B2\0E\4E\A9\A3\1D\3C\FB\F2\4B\99\D2\F6\78\47\3A\55\50\8E\3C\E6\40\39\71\B1\68\7A\05\B9\17\B8\1E\08\D1\E1\37\9C\84\A9\6F\B3\52\E1\44\81\33\7D\4E\35\E7\BC\85\DB
+\77\81\66\1D\B9\7A\8B\77\9E\01\09\DA\40\AA\05\CA\29\D7\4C\6F\F9\D4\61\77\79\D1\F4\3A\75\D2\38\05\D6\C5\22\2D\A3\9E\6B\E8\54\5C\4E\7D\D4\02\07\72\06\7A\75\F6\EC\EC\F2\82\7C\77\46\5E\9D\5D\9E\BD\DE\AA\9B\5E\83\FC\A5\78\E5\9B\38\D2\40\2F\75\38
+\B0\F9\82\27\14\42\6E\81\42\1D\1A\D2\0A\01\29\34\16\69\5A\E4\9F\9A\BB\2A\5A\AE\41\12\C8\AC\6E\B6\A2\8B\00\A7\8B\2D\32\DE\51\62\BC\10\52\28\E0\6D\29\90\20\4F\27\50\4F\2D\96\B4\30\BD\5F\F4\0C\40\4E\55\F2\A8\CE\D5\BC\53\71\E3\02\2E\AC\14\1D\B0
+\83\83\B6\01\C2\8F\8B\A5\2C\8B\4B\65\12\20\97\D0\18\A7\08\C0\C8\33\6A\73\0C\47\2C\8E\B0\A8\8D\1D\1C\59\89\D5\24\A1\30\71\06\F6\C1\94\BB\00\58\CA\E2\40\98\B0\55\4E\43\DB\5B\17\C0\C8\D8\A8\76\56\A5\64\AA\9F\A3\43\AB\5C\35\E5\56\78\B3\34\E4\DA
+\F9\19\51\7D\C7\7D\7A\17\C4\81\B7\44\E7\70\9B\6B\C2\52\C8\C2\F0\AA\38\4C\56\39\5C\92\BE\EE\99\18\02\1A\9A\CA\EE\99\86\55\55\4E\6A\57\E9\2C\05\06\77\79\A1\9A\FA\96\A7\3E\E4\9C\1B\AC\E1\20\12\C0\A3\01\94\A4\50\8B\DD\88\B8\C6\C6\27\8B\EB\22\AB
+\A9\F3\F5\59\D5\54\12\DC\A4\89\D0\4B\81\EB\E7\6E\EA\90\AB\D4\A7\00\7C\28\02\41\4E\00\26\83\82\EE\13\1C\D8\A0\45\F2\52\4A\39\44\84\47\89\D6\5E\73\6C\3D\22\76\47\77\D5\53\0A\2B\A4\23\4D\29\8A\D5\B2\4A\4A\33\C9\A6\B1\19\35\66\A9\2F\1F\64\E0\17
+\C9\FB\6E\73\6D\07\D3\14\29\A9\A3\3F\9C\BB\4C\5C\8B\BF\11\71\47\D9\F8\EF\52\16\AD\DE\8B\AF\80\83\E8\CC\75\F7\8D\EF\65\C7\FB\83\D1\EC\00\87\9F\83\B1\FB\EC\74\B2\E6\B3\FD\17\DF\BB\3F\7C\CF\3A\38\1E\B3\A4\93\FC\D0\64\1D\7C\AB\E5\B9\FA\93\8F\AD
+\F1\4D\73\D3\C8\76\9A\33\AD\C4\B3\D5\85\BD\9F\7F\21\DE\EC\40\52\3A\BF\81\81\37\50\62\30\9F\45\FB\06\20\0C\10\01\BF\9E\4E\84\49\B0\11\8D\40\42\47\7C\99\DD\6C\8E\76\8A\15\8D\75\B3\A4\17\50\36\79\01\7C\B1\DF\C4\D9\2F\53\D7\FD\08\93\F6\EF\11\22
+\DE\57\D8\29\24\09\DE\04\F8\87\30\78\F9\3E\C1\FC\06\B2\84\9A\F8\7D\7D\73\84\2F\5D\C8\8E\7D\7C\20\DE\B7\18\1F\88\3F\D3\F9\0F\50\4B\03\04\14\00\00\00\08\00\89\75\94\5D\1C\E2\80\35\19\02\00\00\5D\03\00\00\11\00\00\00\48\4F\57\5F\54\4F\5F\55\50
+\44\41\54\45\2E\74\78\74\4D\52\CB\72\DB\30\0C\BC\EB\2B\70\6B\3B\75\D8\E9\F3\90\9C\6C\57\8D\35\93\58\1E\4B\8D\8F\19\88\82\2D\4E\F8\D0\90\54\54\DF\FA\11\F9\C2\7E\49\41\D9\6E\33\C3\0B\08\60\B1\BB\C0\2E\BF\5F\14\05\D4\0F\50\AD\CA\1D\FC\F9\FD\02
+\9B\6D\F9\23\AF\AA\A2\5C\CF\EF\60\9D\EF\2A\D8\E5\8B\AA\A8\F3\2C\AB\4B\D8\FC\5C\DC\15\D5\0A\EA\55\51\C1\F7\BC\2A\6E\D7\D7\D9\47\01\65\4F\16\8E\6E\F0\70\AB\E2\6A\68\C0\53\EF\82\8A\CE\1F\C1\A2\A1\16\46\22\D3\28\F5\18\9F\1F\43\E7\46\91\7D\3A\77
+\29\DB\D2\2F\D1\45\A3\01\6D\0B\52\2B\F9\04\B1\23\E0\A4\54\1A\DE\E6\AD\8A\EF\40\49\67\45\F6\F9\DC\94\F2\96\C6\D7\CD\7B\EF\0C\FF\AB\00\3D\CA\27\3C\10\27\61\ED\22\F5\D8\8A\EC\8B\80\8D\A7\10\60\19\BD\7E\3F\9F\25\04\7B\0A\96\22\FB\2A\60\4B\71\F0
+\0C\EC\CE\0A\DE\04\A0\36\09\98\41\20\4D\32\02\6A\0D\4E\33\43\D7\D2\6C\E2\DA\63\88\F4\8F\4B\FA\17\D9\37\01\CB\49\C2\D2\19\A3\22\C8\0E\ED\81\82\B8\18\B3\61\66\01\46\C5\60\43\DF\22\F7\E3\10\9D\C1\A8\24\0F\38\8A\2C\2B\EE\37\E5\B6\9E\AF\EB\EB\EC
+\0A\EA\24\88\1F\42\EF\DD\9E\05\28\67\51\A7\79\E1\8A\FD\25\D0\C8\B6\47\88\64\7A\CD\68\82\7B\56\84\AD\56\96\C7\24\92\61\30\06\BD\4A\91\27\08\C8\75\EC\AD\46\49\1D\AB\21\1F\92\F6\29\4E\4A\0C\53\8B\1D\A0\94\83\67\B8\19\3C\93\57\7B\C5\0B\0C\EC\05
+\A3\88\89\14\C1\C1\E3\F1\43\A3\07\C6\52\92\AD\A3\04\8F\A7\21\AF\D1\6F\F8\14\98\70\DF\B9\E8\02\48\B4\D0\70\69\DB\32\62\E2\EB\2F\78\9A\6D\1A\D2\D6\4E\6E\3B\0F\D1\A3\0D\A9\26\4C\16\8F\D4\9C\05\37\A4\99\74\7D\49\03\A1\EC\A6\0D\A0\67\17\75\5A\3C
+\AF\31\AD\2B\76\9E\FE\43\B3\91\FB\74\A4\30\A2\8D\13\E6\A5\81\6F\2B\12\FF\99\41\47\C5\D6\71\B9\4E\C4\1E\D4\74\C3\27\DE\AC\A3\9D\BA\12\8D\1B\70\56\1F\27\B4\74\26\A0\12\A0\77\C3\A1\3B\2F\5A\64\7F\01\50\4B\01\02\14\03\14\00\00\00\08\00\89\75\94
+\5D\A5\11\D3\8C\F7\0F\00\00\B6\33\00\00\0A\00\00\00\00\00\00\00\00\00\00\00\A4\81\00\00\00\00\69\6E\64\65\78\2E\68\74\6D\6C\50\4B\01\02\14\03\14\00\00\00\08\00\89\75\94\5D\1C\E2\80\35\19\02\00\00\5D\03\00\00\11\00\00\00\00\00\00\00\00\00\00
+\00\A4\81\1F\10\00\00\48\4F\57\5F\54\4F\5F\55\50\44\41\54\45\2E\74\78\74\50\4B\05\06\00\00\00\00\02\00\02\00\77\00\00\00\67\12\00\00\00\00<!DOCTYPE html>
