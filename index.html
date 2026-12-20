@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Wembii TV Show — amakuru, imyidagaduro, umuziki n'ibyamamare mu Kinyarwanda, English na Kiswahili.">
+  <title>Wembii TV Show</title>
+  <style>
+    :root { --navy:#08152f; --blue:#123d70; --gold:#f4c542; --ink:#172033; --muted:#64748b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Arial,Helvetica,sans-serif; color:var(--ink); background:#f4f6fa; line-height:1.6; }
+    header { background:linear-gradient(135deg,var(--navy),var(--blue)); color:white; padding:18px 6%; }
+    .top { display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:800; font-size:1.3rem; letter-spacing:.3px; }
+    .logo { width:48px; height:48px; border:2px solid var(--gold); border-radius:12px; display:grid; place-items:center; color:var(--gold); font-size:23px; }
+    select { padding:10px 12px; border-radius:8px; border:1px solid #d7deea; font-size:1rem; }
+    nav { display:flex; gap:18px; flex-wrap:wrap; margin-top:20px; }
+    nav a { color:white; text-decoration:none; font-weight:700; font-size:.95rem; }
+    nav a:hover { color:var(--gold); }
+    .hero { padding:72px 6%; color:white; background:linear-gradient(90deg,rgba(8,21,47,.95),rgba(8,21,47,.58)), radial-gradient(circle at 80% 20%,#27619a,#08152f); }
+    .hero h1 { font-size:clamp(2rem,5vw,3.5rem); line-height:1.1; max-width:780px; margin:0 0 16px; }
+    .hero p { max-width:680px; font-size:1.12rem; color:#e6edf8; }
+    .button { display:inline-block; margin-top:12px; background:var(--gold); color:var(--navy); padding:12px 20px; border-radius:7px; text-decoration:none; font-weight:800; }
+    main { max-width:1120px; margin:0 auto; padding:36px 20px 60px; }
+    .section-title { display:flex; justify-content:space-between; align-items:end; gap:12px; flex-wrap:wrap; margin-bottom:18px; }
+    h2 { color:var(--navy); margin:0; font-size:1.7rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:18px; }
+    .card { background:white; border-radius:12px; overflow:hidden; box-shadow:0 5px 18px rgba(12,31,65,.07); }
+    .thumb { min-height:135px; display:grid; place-items:center; background:linear-gradient(135deg,#10264c,#1d5689); color:var(--gold); font-size:2.4rem; }
+    .card-content { padding:18px; }
+    .tag { color:#9a6b00; text-transform:uppercase; font-size:.72rem; font-weight:800; letter-spacing:1px; }
+    .card h3 { margin:7px 0; color:var(--navy); }
+    .card p { color:var(--muted); margin:0; }
+    .about, .contact { margin-top:42px; background:white; border-radius:12px; padding:24px; box-shadow:0 5px 18px rgba(12,31,65,.06); }
+    footer { background:var(--navy); color:#dce5f3; padding:25px 6%; text-align:center; }
+    footer strong { color:var(--gold); }
+    @media(max-width:560px) { .hero {padding:52px 6%;} nav {gap:12px;} }
+  </style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand"><div class="logo">▶</div><span>WEMBII TV SHOW</span></div>
+    <label for="language" class="sr-only" style="color:white">Language</label>
+    <select id="language" aria-label="Choose language">
+      <option value="rw">Kinyarwanda</option>
+      <option value="en">English</option>
+      <option value="sw">Kiswahili</option>
+    </select>
+  </div>
+  <nav>
+    <a href="#home" data-i18n="navHome">Ahabanza</a>
+    <a href="#news" data-i18n="navNews">Amakuru</a>
+    <a href="#entertainment" data-i18n="navEntertainment">Imyidagaduro</a>
+    <a href="#about" data-i18n="navAbout">Abo turi bo</a>
+    <a href="#contact" data-i18n="navContact">Twandikire</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1 data-i18n="heroTitle">Amakuru n'imyidagaduro, ahantu hamwe.</h1>
+  <p data-i18n="heroText">Kurikira amakuru agezweho, ibyamamare, umuziki, ibiganiro n'inkuru zigezweho mu Rwanda no ku isi.</p>
+  <a class="button" href="#news" data-i18n="heroButton">Soma amakuru</a>
+</section>
+
+<main>
+  <section id="news">
+    <div class="section-title"><h2 data-i18n="latest">Amakuru agezweho</h2></div>
+    <div class="grid">
+      <article class="card"><div class="thumb">📰</div><div class="card-content"><span class="tag" data-i18n="newsTag">Amakuru</span><h3 data-i18n="card1Title">Inkuru nshya iri hafi kuza</h3><p data-i18n="card1Text">Aha ni ho uzashyira inkuru yawe ya mbere n'amakuru mashya.</p></div></article>
+      <article class="card" id="entertainment"><div class="thumb">🎬</div><div class="card-content"><span class="tag" data-i18n="entTag">Imyidagaduro</span><h3 data-i18n="card2Title">Ibyamamare n'imyidagaduro</h3><p data-i18n="card2Text">Sangiza abasomyi ibiganiro, inkuru z'ibyamamare n'ibikorwa bishya.</p></div></article>
+      <article class="card"><div class="thumb">🎵</div><div class="card-content"><span class="tag" data-i18n="musicTag">Umuziki</span><h3 data-i18n="card3Title">Umuziki na video</h3><p data-i18n="card3Text">Shyiraho amakuru y'indirimbo, amashusho n'abahanzi.</p></div></article>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <h2 data-i18n="aboutTitle">Abo turi bo</h2>
+    <p data-i18n="aboutText">Wembii TV Show ni urubuga rugamije kugeza ku bakurikira amakuru, imyidagaduro, umuziki, ibiganiro n'inkuru zigezweho. Dutangaza mu Kinyarwanda, English na Kiswahili.</p>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2 data-i18n="contactTitle">Twandikire</h2>
+    <p data-i18n="contactText">Ushobora kutwandikira ukoresheje imbuga nkoranyambaga zacu. Tuzongeraho email na links za social media igihe uzaba uzifite.</p>
+  </section>
+</main>
+
+<footer><strong>WEMBII TV SHOW</strong><br><span data-i18n="footer">Amakuru • Imyidagaduro • Umuziki • Ibyamamare</span><br>© <span id="year"></span> Wembii TV Show</footer>
+
+<script>
+const translations = {
+ rw: {
+  navHome:"Ahabanza",navNews:"Amakuru",navEntertainment:"Imyidagaduro",navAbout:"Abo turi bo",navContact:"Twandikire",
+  heroTitle:"Amakuru n'imyidagaduro, ahantu hamwe.",heroText:"Kurikira amakuru agezweho, ibyamamare, umuziki, ibiganiro n'inkuru zigezweho mu Rwanda no ku isi.",heroButton:"Soma amakuru",
+  latest:"Amakuru agezweho",newsTag:"Amakuru",card1Title:"Inkuru nshya iri hafi kuza",card1Text:"Aha ni ho uzashyira inkuru yawe ya mbere n'amakuru mashya.",
+  entTag:"Imyidagaduro",card2Title:"Ibyamamare n'imyidagaduro",card2Text:"Sangiza abasomyi ibiganiro, inkuru z'ibyamamare n'ibikorwa bishya.",
+  musicTag:"Umuziki",card3Title:"Umuziki na video",card3Text:"Shyiraho amakuru y'indirimbo, amashusho n'abahanzi.",
+  aboutTitle:"Abo turi bo",aboutText:"Wembii TV Show ni urubuga rugamije kugeza ku bakurikira amakuru, imyidagaduro, umuziki, ibiganiro n'inkuru zigezweho. Dutangaza mu Kinyarwanda, English na Kiswahili.",
+  contactTitle:"Twandikire",contactText:"Ushobora kutwandikira ukoresheje imbuga nkoranyambaga zacu. Tuzongeraho email na links za social media igihe uzaba uzifite.",footer:"Amakuru • Imyidagaduro • Umuziki • Ibyamamare"
+ },
+ en: {
+  navHome:"Home",navNews:"News",navEntertainment:"Entertainment",navAbout:"About",navContact:"Contact",
+  heroTitle:"News and entertainment, all in one place.",heroText:"Follow the latest news, celebrities, music, interviews and trending stories from Rwanda and around the world.",heroButton:"Read the news",
+  latest:"Latest stories",newsTag:"News",card1Title:"Your first story is coming soon",card1Text:"Add your first article and latest updates here.",
+  entTag:"Entertainment",card2Title:"Celebrities and entertainment",card2Text:"Share interviews, celebrity stories and new entertainment updates.",
+  musicTag:"Music",card3Title:"Music and video",card3Text:"Publish updates about songs, videos and artists.",
+  aboutTitle:"About us",aboutText:"Wembii TV Show brings you news, entertainment, music, interviews and trending stories. We publish in Kinyarwanda, English and Kiswahili.",
+  contactTitle:"Contact us",contactText:"You can reach us through our social media pages. We will add our email and social links when they are ready.",footer:"News • Entertainment • Music • Celebrities"
+ },
+ sw: {
+  navHome:"Mwanzo",navNews:"Habari",navEntertainment:"Burudani",navAbout:"Kuhusu sisi",navContact:"Wasiliana nasi",
+  heroTitle:"Habari na burudani, sehemu moja.",heroText:"Fuatilia habari za hivi karibuni, watu maarufu, muziki, mahojiano na yanayovuma kutoka Rwanda na duniani.",heroButton:"Soma habari",
+  latest:"Habari za hivi karibuni",newsTag:"Habari",card1Title:"Habari yako ya kwanza inakuja hivi karibuni",card1Text:"Weka makala yako ya kwanza na taarifa mpya hapa.",
+  entTag:"Burudani",card2Title:"Watu maarufu na burudani",card2Text:"Shiriki mahojiano, habari za watu maarufu na burudani mpya.",
+  musicTag:"Muziki",card3Title:"Muziki na video",card3Text:"Chapisha taarifa kuhusu nyimbo, video na wasanii.",
+  aboutTitle:"Kuhusu sisi",aboutText:"Wembii TV Show inakuletea habari, burudani, muziki, mahojiano na yanayovuma. Tunachapisha kwa Kinyarwanda, Kiingereza na Kiswahili.",
+  contactTitle:"Wasiliana nasi",contactText:"Unaweza kuwasiliana nasi kupitia mitandao yetu ya kijamii. Tutaongeza barua pepe na viungo vya mitandao ya kijamii vitakapokuwa tayari.",footer:"Habari • Burudani • Muziki • Watu maarufu"
+ }
+};
+const selector = document.getElementById("language");
+function setLanguage(lang) {
+ document.documentElement.lang = lang;
+ document.querySelectorAll("[data-i18n]").forEach(el => {
+   const key = el.getAttribute("data-i18n");
+   if (translations[lang][key]) el.textContent = translations[lang][key];
+ });
+}
+selector.addEventListener("change", e => setLanguage(e.target.value));
+document.getElementById("year").textContent = new Date().getFullYear();
+setLanguage("rw");
+</script>
+</body>
+</html>
